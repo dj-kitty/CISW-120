@@ -1,9 +1,10 @@
+#This is my final project. It asks the user if they want to learn about record-setting cars or other notable cars, and then gives them information about the car they choose.
+#It uses multiple dictionaries to store the information about the cars, and functions to display the information and get user input.
+#Created by David Johnson for Intro to Programming
 
 
-import time
 
-
-records = {
+records = {     #the dictionary that holds all the infomation about the record cars
 
     "Fastest electric car":{
 
@@ -74,7 +75,7 @@ records = {
 
 }
 
-notableCars = {
+notableCars = {     #the dictionary that holds all the infomation about the notable cars
     "Aspark Owl":{
 
         "Reason": "The Aspark Owl is probably the shortest car in the world. It is not even three feet tall.",
@@ -102,8 +103,8 @@ notableCars = {
     },
 }
 
-def start():
-    print("Would you like to learn about: ")
+def start():   #the start of the whole program, the main menu. If the input is not valid, it asks again
+    print(f"{breakLine}What would you like to learn about: ")
     print("1: Record-setting cars ")
     print("2: Other notable cars ")
     print("3: None (exit)")
@@ -111,44 +112,107 @@ def start():
     if option != 1 and option != 2 and option != 3:
         print("Invalid input. Please try again.")
         start()
+    print()
     return option
 
 breakLine = "\n*******************************\n"
 
-def showRecords():
+def chooseOption(max):   #this function is used by the two show functions to get the input of the choice.
+                         #it then will check the input against a max number, which is from the number of items in the dictionary being used
+                         #if input is over or under, it will ask again
+    option = int(input("Please input the number of the option you choose: "))
+    if option < 1 or option > max:
+        print("Invalid input. Please try again.")
+        return chooseOption(max)
+    return option
+
+def stay():    #this function asks the user if they want to stay in the current menu or return to the main menu. If the input is invalid, it asks again
+    stay = input("Would you like to stay or return to the main menu? (stay/return) ").lower()
+    if stay != "stay" and stay != "return":
+        print("Invalid input. Please try again.")
+        stay()
+    elif stay == "stay":
+        return True
+    else:
+        return False
+
+
+#the following function is for the records dictionary. It uses the user input to choose the record they want to learn about,
+#and puts all the keys of the dictionary into a list. Then it uses the input to access the index of the key in the list, 
+#and then uses that key to access the dictionary and print all the information about the record.
+def showRecords():     
     print(breakLine)
     print("Record types:\n")
 
     i = 1
-    for keyword in records.keys():
+    for keyword in records.keys():  #this loop prints out a number followed by the name of the record, using the .keys() function to get the name
         print(f"{i}: {keyword}")
-        i += 1
+        i += 1   #makes the number go up by one for each record
 
-    record = int(input("Please enter the number of the option you choose: "))
+    record = chooseOption(len(records))  
+    #i could have used i here, but just in case there was some bug somewhere, I decided this was a safer option
 
     print(breakLine)
     recordList = []
-    for keyword in records.keys():
+    for keyword in records.keys():   #moving the keys to a list
         recordList.append(keyword)
 
     index = record - 1
-    toPull = recordList[index]
+    toPull = recordList[index]   #accesses the index of the list to get the key of the record that was chosen
+                                 #This was far easier than having a massive if/elif statement for each record
+                                 #and also if i were to change the dictionary, i wouldn't have to change that loop if i had made it
 
     for item, info in records[toPull].items():
+        print(f"{item}: {info}")    #pulls and prints information from dictionary
+
+    print(breakLine)
+    proceed = input("Press any key to continue  ")   #i thought about using a timer here, but decided this would be better
+                                                     #in case there was a very slow or very fast reader
+
+
+
+#this function is for the notableCars dictionary. It uses the user input to choose the car they want to learn about,
+#and puts all the keys of the dictionary into a list. Then it uses the input to access the index of the key in the list, 
+#and then uses that key to access the dictionary and print all the information about the car.
+#all the comments from the previous function apply to this function, since they are almost the same except for variable names and the dictionary called
+def showOther():
+    print(breakLine)
+    print("Notable cars:\n")
+
+    i = 1
+    for keyword in notableCars.keys():
+        print(f"{i}: {keyword}")
+        i += 1
+
+    car = chooseOption(len(notableCars))
+
+    print(breakLine)
+    carList = []
+    for keyword in notableCars.keys():
+        carList.append(keyword)
+
+    index = car - 1
+    toPull = carList[index]
+
+    for item, info in notableCars[toPull].items():
         print(f"{item}: {info}")
 
-def showOther():
-    print(2)
+    print(breakLine)
+    proceed = input("Press any key to continue  ")
 
-while True:
-    option = start()
-    print()
-    if option == 1:
-        showRecords()
+while True:   #to continue the program until the user chooses to exit
+    option = start()   #start the program
+    if option == 1:  #option one is the record cars
+        while True: #while the user wants to stay in this submenu, they will. once they choose to exit this loop will break
+            showRecords()
+            if stay() == False:
+                break
     elif option == 2:
-        showOther()
+        while True: #while the user wants to stay in this submenu, they will. once they choose to exit this loop will break
+            showOther()
+            if stay() == False:
+                break
     else:
         break
-    break
-    # print("\n\n")
-    # time.sleep(3)
+    
+    print("\n\n")
